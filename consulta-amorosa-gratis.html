@@ -80,9 +80,8 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}a{col
   <section class="card donate" id="doacao">
     <h2>Se tocou sua vida, doe com gratidão 🙏</h2>
     <p>A análise é gratuita. Se ela trouxer luz, conforto ou direção para você, uma doação voluntária ajuda a manter este trabalho e permite atender outras pessoas. Doe somente se puder e se sentir no coração — qualquer valor é bem-vindo.</p>
-    <p><strong>Chave Pix:</strong></p>
-    <div class="pix" id="pixKey"></div>
-    <button type="button" id="copyPix">Copiar chave Pix</button>
+    <a class="cta" id="donateLink" href="#" target="_blank" rel="noopener">DOAR COM GRATIDÃO VIA LIVEPIX</a>
+    <p class="small">Você escolhe o valor. A doação é voluntária e não é condição para receber sua análise.</p>
   </section>
 
   <section class="card">
@@ -103,17 +102,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}a{col
   <footer>Horóscopo TARÔ Magia • Conteúdo espiritual e de reflexão. Não substitui orientação médica, psicológica, jurídica ou financeira.</footer>
 </main>
 <script>
-// Preencher quando marcio informar a chave Pix de trabalho.
+// Preencher com o endereço público do LivePix de marcio (ex.: https://livepix.gg/...).
 // Enquanto estiver vazio, a seção de doação fica oculta e a página pode ser publicada sem ela.
-const PIX_KEY = "";
+const DONATION_URL = "https://livepix.gg/5207418";
 const CONTACT_EMAIL = "horoscopotaromagia@gmail.com";
-if (PIX_KEY) {
+if (DONATION_URL) {
   document.getElementById('doacao').style.display = 'block';
-  document.getElementById('pixKey').textContent = PIX_KEY;
-  document.getElementById('copyPix').addEventListener('click', async () => {
-    await navigator.clipboard.writeText(PIX_KEY);
-    document.getElementById('copyPix').textContent = 'Chave Pix copiada ✓';
-  });
+  document.getElementById('donateLink').href = DONATION_URL;
 }
 document.getElementById('form').addEventListener('submit', function(e){
   e.preventDefault();
